@@ -1,0 +1,44 @@
+# Algorithm configuration
+
+tracking:
+  method: "adaptive_roi"  # Options: klt, deep, adaptive_roi
+  klt_params:
+    max_corners: 100
+    quality_level: 0.3
+    min_distance: 7
+    block_size: 7
+  deep_tracker:
+    model: "siamrpn"  # Options: siamrpn, siammask
+    update_interval: 5
+  adaptive_roi:
+    stability_threshold: 0.6
+    min_feature_count: 10
+    motion_threshold: 0.8
+
+signal_processing:
+  color_transform: "chrom"  # Options: green, chrom, pbv, pos
+  filtering:
+    type: "dynamic_bandpass"  # Options: bandpass, dynamic_bandpass, wavelet
+    static_params:
+      low_cutoff: 0.5  # Hz
+      high_cutoff: 4.0  # Hz
+      order: 3
+    dynamic_params:
+      motion_threshold: 0.7
+      high_motion_low_cutoff: 0.7  # Hz
+      high_motion_high_cutoff: 2.5  # Hz
+  detrending: true
+  normalization: true
+
+motion_compensation:
+  enabled: true
+  quantification_method: "feature_displacement"  # Options: feature_displacement, optical_flow, landmark_movement
+  roi_weighting: true
+  adaptive_filtering: true
+  signal_fusion: "weighted_average"  # Options: best_signal, weighted_average, pca
+
+evaluation:
+  metrics: ["mae", "rmse", "pearson", "snr", "bpm_error"]
+  window_size: 10  # seconds
+  overlap: 0.5  # percentage
+  reference_method: "peak_detection"  # Options: peak_detection, fft

@@ -1,0 +1,30 @@
+# Dataset configuration
+
+datasets:
+  ubfc_rppg:
+    path: "data/ubfc_rppg/"
+    fps: 30
+    video_format: ".avi"
+    ground_truth_format: ".txt"
+    split:
+      train: 0.7
+      validation: 0.15
+      test: 0.15
+
+processed_data:
+  path: "data/processed/"
+  face_crops: "face_crops/"
+  rois: "rois/"
+  signals: "signals/"
+  results: "results/"
+
+preprocessing:
+  face_detection:
+    model: "mediapipe"  # Options: mediapipe, dlib, opencv
+    confidence_threshold: 0.7
+  roi_extraction:
+    regions: ["forehead", "left_cheek", "right_cheek", "full_face"]
+    margin: 5  # Pixel margin around landmarks
+  skin_segmentation:
+    enabled: true
+    method: "ycrcb"  # Options: ycrcb, hsv, rgb
